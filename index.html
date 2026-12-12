@@ -1,7 +1,51 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>Randy's WANTED Garage</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:20px 14px 48px}h1{margin:0;font-size:clamp(26px,5vw,38px)}.muted{color:#a8b5c7;font-size:13px}.panel{background:#111c2e;border:1px solid #30415a;border-radius:18px;padding:17px;margin:18px 0}.stats{display:flex;justify-content:space-between;align-items:end;gap:10px}.pct{font-size:44px;font-weight:850;color:#4ade80;line-height:1}.count{font-size:20px;font-weight:750}.track{height:16px;background:#2b3a50;border-radius:30px;overflow:hidden;margin:14px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#16a34a,#86efac);transition:width .2s}.scale{display:flex;justify-content:space-between;color:#a8b5c7;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}button{border:1px solid #52647c;border-radius:10px;padding:10px 14px;background:#20314a;color:white;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation}button.active{background:#24563b;border-color:#4ade80}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}}.car{border:1px solid #30415a;border-radius:14px;overflow:hidden;background:#111c2e}.car.done{border-color:#22c55e;background:#10271e}.photo{height:160px;background:linear-gradient(135deg,#263951,#172438);display:flex;align-items:center;justify-content:center;text-align:center;padding:0;color:#cbd5e1;font-size:12px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo .fallback{padding:12px}.details{padding:11px}.details strong{display:block;font-size:14px;min-height:38px}label{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;cursor:pointer}input{width:20px;height:20px;accent-color:#22c55e;cursor:pointer}.points{display:block;margin:7px 0 0 28px;color:#a8b5c7;font-size:11px}.done .points{color:#86efac}.car[hidden]{display:none!important}#complete{display:none;color:#86efac;font-weight:800;font-size:22px;margin-top:12px}.note{font-size:12px;color:#a8b5c7;margin-top:12px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.small{font-size:12px}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#080b10;--panel:#111820;--panel2:#151f29;--line:#293541;--muted:#9eabb8;--lime:#c6f36b;--cyan:#64d8df;--white:#f4f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#283c45 0%,#101923 38%,var(--bg) 76%);color:var(--white);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+main{position:relative;max-width:1240px;margin:auto;padding:30px 18px 64px}
+h1{font:900 clamp(38px,7vw,66px)/.92 'Barlow Condensed',Impact,sans-serif;letter-spacing:.025em;text-transform:uppercase;margin:0;color:#fff}
+main>.muted{margin-top:12px;letter-spacing:.16em;text-transform:uppercase;font-size:10px;color:var(--cyan);font-weight:800}
+.panel{background:linear-gradient(145deg,rgba(24,36,46,.96),rgba(12,18,25,.97));border:1px solid #34434d;border-radius:22px;padding:22px;margin:25px 0 22px;box-shadow:0 18px 60px #0008,inset 0 1px #ffffff0c}
+.stats{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.pct{font:900 clamp(48px,10vw,68px)/.9 'Barlow Condensed',Impact,sans-serif;color:var(--lime);letter-spacing:-.02em}
+.count{font:800 26px 'Barlow Condensed',Impact,sans-serif;color:#fff}
+.muted{color:var(--muted);font-size:12px}
+.track{height:13px;background:#27343e;border:1px solid #3a4a55;border-radius:99px;overflow:hidden;margin:18px 0 8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#74c9c9,var(--lime));box-shadow:0 0 18px #c6f36b88;transition:width .25s ease}
+.scale{display:flex;justify-content:space-between;color:#788895;font-size:10px;font-weight:700}
+.actions,.tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+button{border:1px solid #43515c;border-radius:999px;padding:11px 17px;background:#1a2630;color:#eaf0f2;font:700 12px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform .15s,border-color .15s,background .15s}
+button:active{transform:scale(.97)}
+button.active{background:var(--lime);border-color:var(--lime);color:#11170c}
+#reset{margin-left:auto;color:#ffb7a8;border-color:#754b47;background:#291d1d}
+#share,#copy{background:transparent;border-color:#4d7077;color:#a9e7e8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}}
+.car{position:relative;border:1px solid #2c3943;border-radius:17px;overflow:hidden;background:linear-gradient(160deg,#17232c,#0e151c);box-shadow:0 8px 24px #0005;transition:transform .18s,border-color .18s,box-shadow .18s}
+.car:hover{transform:translateY(-3px);border-color:#71858e;box-shadow:0 14px 30px #0008}
+.car.done{border-color:#a8d75b;box-shadow:0 0 0 1px #a8d75b33,0 10px 28px #0008}
+.photo{height:clamp(125px,20vw,190px);background:radial-gradient(ellipse at 50% 65%,#3c4e58 0%,#1c2a34 48%,#101820 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:0;color:#cbd5e1;font-size:11px;overflow:hidden;position:relative}
+.photo:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#08101699);pointer-events:none}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.car:hover .photo img{transform:scale(1.045)}
+.photo .fallback{padding:12px;z-index:1;color:#aebdc6}
+.details{padding:13px 14px 15px}
+.details strong{display:block;font:800 19px/1.08 'Barlow Condensed',Impact,sans-serif;letter-spacing:.025em;text-transform:uppercase;min-height:42px;color:#f5f8f9}
+label{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px;font-weight:700;color:#c6d0d5;cursor:pointer}
+input{width:19px;height:19px;accent-color:#b9ed62;cursor:pointer}
+.points{display:block;margin:8px 0 0 28px;color:#81919c;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.done .points{color:var(--lime)}
+.car.done:before{content:"ACQUIRED";position:absolute;z-index:2;top:10px;left:10px;background:var(--lime);color:#10170b;border-radius:99px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.12em}
+.car[hidden]{display:none!important}
+#complete{display:none;color:var(--lime);font-weight:900;font-size:24px;margin-top:16px;font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:.06em}
+.note{font-size:11px;color:#82919b;margin-top:16px;line-height:1.55}
+.tools{padding-top:14px;border-top:1px solid #2c3943}
+@media(max-width:420px){main{padding:24px 12px 45px}.panel{padding:16px}.actions button{padding:10px 12px;font-size:11px}#reset{margin-left:0}.details{padding:11px}.details strong{font-size:17px}}
 </style></head><body><main>
 <h1>🏁 Randy's WANTED Garage</h1><div class="muted">20 vehicles · 5% per vehicle · Cousin's progress tracker</div>
 <section class="panel"><div class="stats"><div><div class="pct" id="pct">0%</div><div class="muted">Collection progress</div></div><div style="text-align:right"><div class="count" id="count">0 / 20</div><div class="muted" id="left">20 cars remaining</div></div></div>
